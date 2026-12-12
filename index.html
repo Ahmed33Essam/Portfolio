@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>@view-transition { navigation: auto; }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      document.documentElement.classList.add('js');
+      (function () {
+        try {
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var h = document.documentElement;
+            h.setAttribute('data-intro', 'loading');
+            setTimeout(function () {
+              if (h.getAttribute('data-intro') === 'loading') {
+                h.setAttribute('data-intro', 'go');
+                var l = document.getElementById('loader');
+                if (l) l.remove();
+              }
+            }, 12000);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' fill='%230022ff'/%3E%3Cpath fill='%23ffffff' d='M44 188L92 64h26l48 124h-26l-10-28H80l-10 28H44zm43-50h36l-18-50-18 50zM168 64h54v22h-30v28h27v22h-27v30h32v22h-56V64z'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/site.css" />
+
+    <title>Ahmed Essam — Back-End Developer (.NET &amp; Node.js)</title>
+    <meta
+      name="description"
+      content="Portfolio of Ahmed Essam Mohamed — Back-End Developer (.NET &amp; Node.js) from Minya, Egypt. Clean Architecture, ASP.NET Core, Blazor, SQL Server, and Figma UI/UX."
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Intro Glass Loader + 4 Shutters -->
+    <div class="loader" id="loader" role="img" aria-label="Ahmed Essam">
+      <div class="loader__stage">
+        <div class="loader__fallback" hidden>
+          <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <rect width="120" height="120" rx="28" fill="#0022ff" />
+            <path d="M28 84L48 34h10l20 50h-10l-4.5-12H42.5L38 84H28zm17.5-20h15L53 43.5 45.5 64zM79 34h24v9H88v11h13v9H88v12h15v9H79V34z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="loader__lockup" aria-hidden="true">
+          <div class="loader__words"><span>AHMED</span><span>ESSAM</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="intro" aria-hidden="true">
+      <span class="intro__shutter" data-s="top"></span>
+      <span class="intro__shutter" data-s="bottom"></span>
+      <span class="intro__shutter" data-s="left"></span>
+      <span class="intro__shutter" data-s="right"></span>
+    </div>
+
+    <!-- Floating Pill Header -->
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Ahmed Essam, back to top">
+        <span class="brand__badge" aria-hidden="true">AE</span>
+        <span class="brand__word">AHMED ESSAM</span>
+      </a>
+      <nav class="header-actions" aria-label="Quick links">
+        <a class="header-control header-control--cta" aria-label="Contact" href="#contact">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="15" height="11" rx="2" />
+            <path d="M3 5.5l7 5 7-5" />
+          </svg>
+          <span class="header-control__label--desktop">Contact</span>
+        </a>
+        <a class="header-control header-control--hide-sm" href="#credentials">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="7" r="3" />
+            <path d="M4 17c.7-3 3-4.7 6-4.7s5.3 1.7 6 4.7" />
+          </svg>
+          <span class="header-control__label--desktop">Profile</span>
+        </a>
+        <button
+          class="header-control"
+          type="button"
+          data-menu-open
+          aria-haspopup="dialog"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M3.5 7.5h13M3.5 12.5h13" />
+          </svg>
+          <span>Menu</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Native Dialog Navigation Menu -->
+    <dialog class="menu" id="site-menu" data-menu aria-label="Main navigation">
+      <div class="menu__panel">
+        <div class="menu__top">
+          <span class="menu__title">Menu</span>
+          <button class="menu__close" type="button" data-menu-close aria-label="Close navigation">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+            </svg>
+          </button>
+        </div>
+        <nav class="menu__links" aria-label="Main navigation">
+          <a href="#top" style="--i:0"><span class="menu__index">01</span><span>Overview</span></a>
+          <a href="#approach" style="--i:1"><span class="menu__index">02</span><span>Capabilities</span></a>
+          <a href="#process" style="--i:2"><span class="menu__index">03</span><span>Engineering</span></a>
+          <a href="#work" style="--i:3"><span class="menu__index">04</span><span>Work</span></a>
+          <a href="#credentials" style="--i:4"><span class="menu__index">05</span><span>Credentials</span></a>
+          <a href="#faq" style="--i:5"><span class="menu__index">06</span><span>FAQ</span></a>
+        </nav>
+        <div class="menu__foot">
+          <span class="status">Available for back-end roles · .NET &amp; Node.js</span>
+          <span class="menu__social">
+            <a href="https://www.linkedin.com/in/ahmed-essam-861771233" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/Ahmed33Essam" target="_blank" rel="noreferrer">GitHub</a>
+          </span>
+        </div>
+      </div>
+    </dialog>
+
+    <main id="main" tabindex="-1">
+      <!-- ── Hero (White surface + reactive dot emblem + 3D turning wordmark) ── -->
+      <section class="hero" id="top" data-surface="light">
+        <canvas class="hero__particles" data-align="right" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+
+        <div class="shell grid-page hero__grid">
+          <p class="hero__meta" data-enter style="--d:0">
+            <span class="status">Available for back-end roles · .NET &amp; Node.js</span>
+            <span>Minya, Egypt</span>
+            <span><time data-local-time>--:--</time> in Minya</span>
+          </p>
+
+          <h1 class="hero__title t-title" data-enter style="--d:1">
+            Every layer matters.
+            <span class="sheen">A Back-End (.NET &amp; Node.js) developer who architects, builds and secures your software.</span>
+          </h1>
+
+          <div class="hero__offer">
+            <div class="btn-pair" data-enter style="--d:2">
+              <a class="btn" data-variant="primary" href="#contact">
+                <span class="btn__copy">
+                  <span class="btn__label">Get in touch</span>
+                  <span class="btn__caption">mr.timekeeper33@gmail.com · 01116047578</span>
+                </span>
+                <span class="btn__reveal" aria-hidden="true">
+                  <span class="btn__copy">
+                    <span class="btn__label">Get in touch</span>
+                    <span class="btn__caption">mr.timekeeper33@gmail.com · 01116047578</span>
+                  </span>
+                </span>
+                <span class="btn__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </span>
+              </a>
+
+              <a class="btn" data-variant="secondary" href="#work">
+                <span class="btn__copy"><span class="btn__label">See the work</span></span>
+                <span class="btn__reveal" aria-hidden="true">
+                  <span class="btn__copy"><span class="btn__label">See the work</span></span>
+                </span>
+                <span class="btn__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="shell wordmark">
+          <hr />
+          <div class="wordmark__inner" aria-hidden="true">
+            <div class="wordmark__word" data-turn="out">
+              <span style="--i:0">A</span><span style="--i:1">H</span><span style="--i:2">M</span><span style="--i:3">E</span><span style="--i:4">D</span><span style="--i:5">&nbsp;</span><span style="--i:6">E</span><span style="--i:7">S</span><span style="--i:8">S</span><span style="--i:9">A</span><span style="--i:10">M</span>
+            </div>
+            <div class="wordmark__word" data-turn="in">
+              <span style="--i:0">A</span><span style="--i:1">H</span><span style="--i:2">M</span><span style="--i:3">E</span><span style="--i:4">D</span><span style="--i:5">&nbsp;</span><span style="--i:6">E</span><span style="--i:7">S</span><span style="--i:8">S</span><span style="--i:9">A</span><span style="--i:10">M</span>
+            </div>
+          </div>
+          <hr />
+        </div>
+      </section>
+
+      <!-- ── Approach / Capabilities (Void dark surface + dot seam + sweep + bento + marquee) ── -->
+      <section class="section" id="approach" data-surface="void" data-seam aria-labelledby="approach-title">
+        <div class="grain" aria-hidden="true"></div>
+        <div class="shell">
+          <h2 class="sr-only" id="approach-title">Profile &amp; Capabilities</h2>
+          <p class="statement" data-sweep style="margin-bottom:var(--space-2xl)">
+            Dynamic and results-driven professional with a strong foundation in .NET Full Stack Development. Experienced in back-end development with
+            <span class="accent">demonstrated expertise in Microsoft technologies,</span>
+            Clean Architecture, and responsive UI/UX craft.
+          </p>
+
+          <div class="bento">
+            <article class="card bento__lead" data-reveal>
+              <div class="avatars" role="img" aria-label="Ahmed Essam Mohamed">
+                <span class="avatar avatar--initials">AE</span>
+                <span class="avatar avatar--logo">
+                  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M13 33L21 15h4l8 18h-4l-1.8-4.4h-8.4L17 33h-4zm7.2-7.6h5.6L23 18.6l-2.8 6.8zM33 15h9v3.4h-5.6v4.1h4.8v3.4h-4.8v4.3H42V33h-9V15z" fill="#ffffff" />
+                  </svg>
+                </span>
+              </div>
+              <div style="display:grid;gap:var(--space-sm)">
+                <h3 class="t-narrative balance">Ahmed Essam Mohamed.<br /><span class="soft">Back-End Developer (.NET &amp; Node.js).</span></h3>
+                <p>Computer Science graduate from Minya University (Very Good · Excellent graduation project). Same level in .NET and Node.js, and I can build a system end to end on either one, with React, Blazor and Figma UI/UX on the front end.</p>
+                <div class="stackpair">
+                  <div class="stackpair__col">
+                    <h4 class="stackpair__name">.NET</h4>
+                    <p>C#, ASP.NET Core, Web API, MVC, SignalR, EF Core, LINQ, SQL Server, MediatR, Hangfire.</p>
+                  </div>
+                  <div class="stackpair__col">
+                    <h4 class="stackpair__name">Node.js</h4>
+                    <p>Node.js, Express, MongoDB, Mongoose, JWT auth, REST APIs, React front ends.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="bento__foot">
+                <a class="btn btn--compact" data-variant="secondary" href="#credentials">
+                  <span class="btn__copy"><span class="btn__label">Education &amp; certificates</span></span>
+                  <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">Education &amp; certificates</span></span></span>
+                  <span class="btn__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 8h10M9 4l4 4-4 4" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card" data-reveal style="--d:1">
+              <span class="card__num">01</span>
+              <h3 class="t-heading">Back-End Practice.<br /><span class="soft">Clean Architecture &amp; APIs.</span></h3>
+              <p>Clean Architecture and Microservices on both stacks, DTOs, repositories, validation, background jobs, real-time hubs, and REST APIs the front end can build against.</p>
+              <svg class="card__art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="18" y="4" width="12" height="10" rx="2" />
+                <rect x="4" y="34" width="12" height="10" rx="2" />
+                <rect x="32" y="34" width="12" height="10" rx="2" />
+                <path d="M24 14v8M10 34v-6h28v6M24 22v6" />
+              </svg>
+            </article>
+
+            <article class="card" data-reveal style="--d:2">
+              <span class="card__num">02</span>
+              <h3 class="t-heading">Security &amp; Auth.<br /><span class="soft">Identity, JWT &amp; AES.</span></h3>
+              <p>Role-based access with ASP.NET Identity and JwtBearer, validated API DTOs, stored procedures, and AES-encrypted local vaults.</p>
+              <svg class="card__art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" />
+                <path d="M17 24l5 5 9-10" />
+              </svg>
+            </article>
+
+            <article class="card" data-reveal style="--d:3">
+              <span class="card__num">03</span>
+              <h3 class="t-heading">Front-End &amp; UI/UX.<br /><span class="soft">React, Blazor &amp; Figma.</span></h3>
+              <p>React apps on Vite with Tailwind, interactive Blazor WebAssembly apps, HTML5, CSS3, JavaScript, Bootstrap, jQuery, plus Figma prototypes, Photoshop, and Illustrator.</p>
+              <svg class="card__art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="4" y="8" width="30" height="22" rx="3" />
+                <rect x="30" y="18" width="14" height="24" rx="3" />
+                <path d="M12 38h14M19 30v8" />
+              </svg>
+            </article>
+
+            <article class="card" data-reveal style="--d:4">
+              <span class="card__num">04</span>
+              <h3 class="t-heading">CS &amp; Engineering.<br /><span class="soft">SOLID, Async &amp; Patterns.</span></h3>
+              <p>OOP, Data Structures, Algorithms, Design Patterns, Clean Code, UML, async/await Tasks, Multithreading, Git &amp; GitHub.</p>
+              <svg class="card__art" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="8" y="4" width="32" height="40" rx="3" />
+                <path d="M15 14h18M15 21h18M15 28h10" />
+                <circle cx="32" cy="35" r="4" />
+              </svg>
+            </article>
+
+            <article class="card bento__full" data-reveal>
+              <div class="section__head" style="margin:0">
+                <h3 class="t-heading">The stack.<br /><span class="soft">Microsoft ecosystem, UI/UX, and foundational languages.</span></h3>
+              </div>
+              <div class="marquee" aria-label="Technical skills">
+                <ul class="marquee__track" id="marquee-track-1"></ul>
+                <ul class="marquee__track" id="marquee-track-2" aria-hidden="true"></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Process Dial (Pinned scroll wheel + morphing particle icons) ── -->
+      <section class="pdial" id="process" data-surface="void" data-pdial aria-labelledby="process-title">
+        <div class="pdial__stage">
+          <div class="grain" aria-hidden="true"></div>
+          <div class="shell pdial__top">
+            <span class="eyebrow">Engineering Pillars</span>
+            <h2 class="pdial__heading" id="process-title">From architecture to delivery.</h2>
+            <span class="counter pdial__counter"><b data-pdial-index>01</b> / 05</span>
+          </div>
+
+          <div class="pdial__dial" aria-hidden="true">
+            <div class="pdial__ring"></div>
+            <div class="pdial__wheel">
+              <span class="pdial__num is-active" style="--i:0"><span><i></i>01</span></span>
+              <span class="pdial__num" style="--i:1"><span><i></i>02</span></span>
+              <span class="pdial__num" style="--i:2"><span><i></i>03</span></span>
+              <span class="pdial__num" style="--i:3"><span><i></i>04</span></span>
+              <span class="pdial__num" style="--i:4"><span><i></i>05</span></span>
+            </div>
+          </div>
+
+          <canvas class="pdial__particles" aria-hidden="true"></canvas>
+
+          <ol class="pdial__steps">
+            <li class="pdial__step" data-icon="M12 3L4 7v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V7l-8-4z M9 12l2 2 4-4">
+              <span class="pdial__label">Pillar 01</span>
+              <h3 class="t-display">Clean Architecture</h3>
+              <p>Clear separation between domain, application services, DTOs, and repositories so APIs and full-stack apps stay maintainable and testable.</p>
+              <ul class="pills"><li class="pill">Clean Architecture</li><li class="pill">SOLID</li><li class="pill">Microservices</li></ul>
+            </li>
+            <li class="pdial__step" data-icon="M9 8l-4 4 4 4M15 8l4 4-4 4 M13.5 5l-3 14">
+              <span class="pdial__label">Pillar 02</span>
+              <h3 class="t-display">Back-End Systems</h3>
+              <p>Production-ready C#, ASP.NET Core Web API, ASP.NET MVC, SignalR real-time hubs, Hangfire background jobs and MediatR CQRS pipelines, and the same work on the Node side with Express services over MongoDB.</p>
+              <ul class="pills"><li class="pill">ASP.NET Core</li><li class="pill">SignalR</li><li class="pill">MediatR &amp; Hangfire</li></ul>
+            </li>
+            <li class="pdial__step" data-icon="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3v10c0 1.7-3.6 3-8 3s-8-1.3-8-3V7z M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3">
+              <span class="pdial__label">Pillar 03</span>
+              <h3 class="t-display">Data &amp; Security</h3>
+              <p>Entity Framework Core, ADO.NET, LINQ, SQL Server stored procedures &amp; views, paired with JwtBearer, Identity, and AES encryption.</p>
+              <ul class="pills"><li class="pill">EF Core &amp; LINQ</li><li class="pill">SQL Server</li><li class="pill">JwtBearer &amp; Identity</li></ul>
+            </li>
+            <li class="pdial__step" data-icon="M3.5 4.5H10.5V11.5H3.5Z M3.5 14H10.5V19.5H3.5Z M13.5 4.5H20.5V19.5H13.5Z">
+              <span class="pdial__label">Pillar 04</span>
+              <h3 class="t-display">Blazor &amp; UI/UX</h3>
+              <p>Interactive prototypes in Figma translated faithfully into Blazor WebAssembly, MudBlazor, Bootstrap, and responsive modern interfaces.</p>
+              <ul class="pills"><li class="pill">Blazor &amp; MudBlazor</li><li class="pill">Figma</li><li class="pill">Responsive UI</li></ul>
+            </li>
+            <li class="pdial__step" data-icon="M12 2.5c3.2 2.6 4.8 6 4.8 10.2l-2.3 3.8h-5l-2.3-3.8C7.2 8.5 8.8 5.1 12 2.5Z M10.5 9.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0 M9.5 16.5L7 20 M14.5 16.5L17 20 M12 18v3.5">
+              <span class="pdial__label">Pillar 05</span>
+              <h3 class="t-display">Systems &amp; Tooling</h3>
+              <p>Strong computer science fundamentals across async/await, multithreading, compilers in Python, desktop WinForms, and Git workflows.</p>
+              <ul class="pills"><li class="pill">Async &amp; Threads</li><li class="pill">C / C++ / Python</li><li class="pill">Git &amp; GitHub</li></ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ── Work Orbit (3D curved ring over gradient headline + fallback grid + case-study drawer) ── -->
+      <section class="work-orbit" id="work" data-surface="light" data-orbit data-seam aria-labelledby="work-title">
+        <div class="work-orbit__stage" tabindex="-1">
+          <div class="grain" aria-hidden="true"></div>
+          <div class="shell work-orbit__top">
+            <span class="eyebrow">Selected work</span>
+            <span class="counter work-orbit__counter"><b data-orbit-index>01</b> / <span data-orbit-total>10</span></span>
+          </div>
+          <h2 class="work-orbit__title t-mega lines" id="work-title" data-reveal>
+            <span><span>Made with care.</span></span>
+            <span><span class="soft"><span class="gradient-text">Built to last.</span></span></span>
+          </h2>
+          <canvas class="work-orbit__canvas" aria-hidden="true"></canvas>
+          <span class="work-orbit__cursor" aria-hidden="true"><span>View</span></span>
+          <div class="shell work-orbit__caption">
+            <p class="work-orbit__now" aria-live="polite">
+              <span class="work__title" data-orbit-title>DEFAULT ERP</span>
+              <span class="work__tag" data-orbit-tag>Node.js + MongoDB + React</span>
+            </p>
+            <div class="work-orbit__nav">
+              <button class="work-orbit__arrow" type="button" data-orbit-step="-1" aria-label="Previous project">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 8H3M7 4L3 8l4 4" />
+                </svg>
+              </button>
+              <button class="work-orbit__arrow" type="button" data-orbit-step="1" aria-label="Next project">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </button>
+              <button class="btn btn--compact" type="button" data-variant="primary" data-orbit-open>
+                <span class="btn__copy"><span class="btn__label">View case study</span></span>
+                <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">View case study</span></span></span>
+                <span class="btn__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8h10M9 4l4 4-4 4" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shell work-orbit__list">
+          <p class="section__aside" style="margin-bottom:var(--space-lg)">
+            A bilingual ERP, a live Arabic staffing platform, real-time .NET hubs, full-stack e-learning, Figma product design, REST APIs, MVC academic portals, encrypted vaults, and a Python compiler.
+          </p>
+          <ul class="work-grid" id="work-grid"></ul>
+        </div>
+      </section>
+
+      <!-- ── Credentials / Education / Certificates / Languages (Paper surface + rolling tickers + checklist pop) ── -->
+      <section class="section" id="credentials" data-surface="paper" aria-labelledby="credentials-title">
+        <div class="shell">
+          <div class="section__head">
+            <div class="section__intro">
+              <span class="eyebrow">Credentials</span>
+              <h2 class="t-display lines" id="credentials-title" data-reveal>
+                <span><span>Background.</span></span>
+                <span><span class="soft">Education &amp; skills.</span></span>
+              </h2>
+            </div>
+            <p class="section__aside" data-reveal>
+              Academic rigor in Computer Science at Minya University combined with practical Microsoft .NET engineering and design foundations.
+            </p>
+          </div>
+
+          <div class="plans">
+            <article class="plan plan--small" data-reveal>
+              <div class="plan__tile">
+                <div class="grain" aria-hidden="true"></div>
+                <div class="plan__name-row"><h3 class="t-title">Education</h3></div>
+                <div class="plan__price">
+                  <span class="plan__from">09/2021 — Graduated</span>
+                  <span class="plan__amount"><span class="num" data-ticker>2025</span><span class="plan__unit">B.Sc. CS</span></span>
+                </div>
+              </div>
+              <div class="plan__body">
+                <p class="plan__desc">Bachelor’s degree in Computers and Information, specializing in Computer Science at Minya University.</p>
+                <ul class="checklist">
+                  <li>Minya University (09/2021 – 07/2025)</li>
+                  <li>Academic grade: Very Good</li>
+                  <li>Graduation project: Excellent grade</li>
+                  <li>OOP, Data Structures &amp; Algorithms</li>
+                  <li>Design Patterns, UML &amp; Clean Code</li>
+                </ul>
+                <a class="btn btn--block" data-variant="grey" href="#work">
+                  <span class="btn__copy"><span class="btn__label">Inspect graduation project</span></span>
+                  <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">Inspect graduation project</span></span></span>
+                  <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                </a>
+              </div>
+            </article>
+
+            <article class="plan plan--large" data-reveal style="--d:1">
+              <div class="plan__tile">
+                <div class="grain" aria-hidden="true"></div>
+                <div class="plan__name-row">
+                  <h3 class="t-title">Certificates</h3>
+                  <span class="plan__badge">Verified courses</span>
+                </div>
+                <div class="plan__price">
+                  <span class="plan__from">Completed</span>
+                  <span class="plan__amount"><span class="num" data-ticker>07</span><span class="plan__unit">certificates</span></span>
+                </div>
+              </div>
+              <div class="plan__body">
+                <p class="plan__desc">Structured training covering full-stack .NET, relational databases, front-end, and cross-platform development.</p>
+                <ul class="checklist">
+                  <li>.NET Full Stack &amp; Database</li>
+                  <li>HTML &amp; CSS + PHP</li>
+                  <li>Flutter mobile foundations</li>
+                  <li>WordPress + Free Hosting &amp; Sub-domain</li>
+                </ul>
+                <a class="btn btn--block" data-variant="primary" href="#contact">
+                  <span class="btn__copy"><span class="btn__label">Discuss an opportunity</span></span>
+                  <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">Discuss an opportunity</span></span></span>
+                  <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                </a>
+              </div>
+            </article>
+
+            <article class="plan plan--custom" data-reveal style="--d:2">
+              <div class="plan__tile">
+                <div class="grain" aria-hidden="true"></div>
+                <div class="plan__name-row"><h3 class="t-title">Languages &amp; Tools</h3></div>
+                <div class="plan__price">
+                  <span class="plan__from">Polyglot base</span>
+                  <span class="plan__amount"><span class="num" data-ticker>06</span><span class="plan__unit">extra langs</span></span>
+                </div>
+              </div>
+              <div class="plan__body">
+                <p class="plan__desc">Fluent communication paired with systems languages and structured data formats beyond C#.</p>
+                <ul class="checklist">
+                  <li>Arabic — Native Language</li>
+                  <li>English — Excellent</li>
+                  <li>C, C++, Java, Python</li>
+                  <li>XML, JSON &amp; Git / GitHub</li>
+                  <li>Figma, Photoshop &amp; Illustrator</li>
+                </ul>
+                <a class="btn btn--block" data-variant="ink" href="https://github.com/Ahmed33Essam" target="_blank" rel="noreferrer">
+                  <span class="btn__copy"><span class="btn__label">Explore GitHub</span></span>
+                  <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">Explore GitHub</span></span></span>
+                  <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FAQ (Smooth details accordion) ── -->
+      <section class="section" id="faq" data-surface="paper" aria-labelledby="faq-title" style="padding-top:var(--space-lg)">
+        <div class="shell">
+          <hr style="margin-bottom:var(--space-2xl)" />
+          <div class="faq">
+            <div class="faq__head">
+              <span class="eyebrow">FAQ</span>
+              <h2 class="t-display lines" id="faq-title" data-reveal>
+                <span><span>Quick answers.</span></span>
+                <span><span class="soft">For hiring teams.</span></span>
+              </h2>
+              <p class="section__aside">Want to know more about my stack, projects, or availability? Send a message below.</p>
+            </div>
+
+            <div class="faq__list">
+              <div class="faq__group">
+                <h3 class="faq__group-title">Core Expertise</h3>
+                <details class="qa" name="faq">
+                  <summary>What is your primary back-end stack?<span class="qa__icon" aria-hidden="true"></span></summary>
+                  <p class="qa__answer">Both. On the .NET side, <strong>C#, ASP.NET Core Web API, ASP.NET MVC, Entity Framework Core, ADO.NET, LINQ, and SQL Server</strong>, structured with Clean Architecture, DTOs, repositories, AutoMapper, MediatR, Hangfire, SignalR, JwtBearer, and Identity. On the Node.js side, <strong>Node.js, Express, MongoDB and Mongoose</strong> with JWT auth and REST APIs. Either one takes a system end to end.</p>
+                </details>
+                <details class="qa" name="faq">
+                  <summary>Do you also handle front-end and UI/UX?<span class="qa__icon" aria-hidden="true"></span></summary>
+                  <p class="qa__answer">Yes. I build interactive web UIs using <strong>Blazor WebAssembly, MudBlazor, HTML5, CSS3, JavaScript, Bootstrap, and jQuery</strong>, and design interactive prototypes in <strong>Figma</strong> (as well as Photoshop and Illustrator).</p>
+                </details>
+              </div>
+
+              <div class="faq__group">
+                <h3 class="faq__group-title">Projects &amp; Education</h3>
+                <details class="qa" name="faq">
+                  <summary>What was your graduation project?<span class="qa__icon" aria-hidden="true"></span></summary>
+                  <p class="qa__answer"><strong>EDUQuest</strong>, a full-featured e-learning platform built with <strong>Blazor WebAssembly + ASP.NET Core</strong>, EF Core, and MudBlazor, plus a complete Figma UI/UX prototype. It earned an <strong>Excellent</strong> grade at Minya University.</p>
+                </details>
+                <details class="qa" name="faq">
+                  <summary>Where are you based and how can we reach you?<span class="qa__icon" aria-hidden="true"></span></summary>
+                  <p class="qa__answer">I am based in <strong>Minya, Egypt</strong> and available for remote or on-site roles. You can reach me at <strong>mr.timekeeper33@gmail.com</strong> or <strong>01116047578</strong>.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Contact (Animated Send Button + Direct Copy) ── -->
+      <section class="section" id="contact" data-surface="light" aria-labelledby="contact-title">
+        <div class="shell contact">
+          <div class="contact__head">
+            <span class="eyebrow">Contact</span>
+            <h2 class="t-display lines" id="contact-title" data-reveal>
+              <span><span>Got a role or build?</span></span>
+              <span><span class="soft">Let’s talk.</span></span>
+            </h2>
+            <p class="section__aside">Open to Back-End (.NET &amp; Node.js) and Full-Stack opportunities. Send a message or copy my contact details directly.</p>
+            <div class="avatars" role="img" aria-label="Ahmed Essam">
+              <span class="avatar avatar--initials">AE</span>
+            </div>
+            <ul class="contact__facts">
+              <li class="status">Available for back-end roles · .NET &amp; Node.js</li>
+              <li>
+                <button type="button" class="inline-copy" data-copy="mr.timekeeper33@gmail.com">
+                  mr.timekeeper33@gmail.com · Copy
+                </button>
+              </li>
+              <li>
+                <button type="button" class="inline-copy" data-copy="01116047578">
+                  01116047578 · Copy
+                </button>
+              </li>
+              <li>Minya, Egypt</li>
+            </ul>
+          </div>
+
+          <div class="contact__form" data-reveal>
+            <form class="cform" id="contact-form" novalidate>
+              <div class="cform__row">
+                <div class="cfield">
+                  <label class="cfield__label" for="cf-first">First name</label>
+                  <input id="cf-first" name="first_name" type="text" placeholder="First name" autocomplete="given-name" required aria-describedby="cf-first-error" />
+                  <p class="cfield__error" id="cf-first-error"></p>
+                </div>
+                <div class="cfield">
+                  <label class="cfield__label" for="cf-last">Last name</label>
+                  <input id="cf-last" name="last_name" type="text" placeholder="Last name" autocomplete="family-name" />
+                </div>
+              </div>
+              <div class="cform__row">
+                <div class="cfield">
+                  <label class="cfield__label" for="cf-email">Work email</label>
+                  <input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="cf-email-error" />
+                  <p class="cfield__error" id="cf-email-error"></p>
+                </div>
+                <div class="cfield">
+                  <label class="cfield__label" for="cf-company">Company / Team</label>
+                  <input id="cf-company" name="company" type="text" placeholder="Company name" autocomplete="organization" />
+                </div>
+              </div>
+              <div class="cfield">
+                <label class="cfield__label" for="cf-message">Message</label>
+                <textarea id="cf-message" name="message" rows="4" placeholder="Tell me about the role, team, or project…" required aria-describedby="cf-message-error"></textarea>
+                <p class="cfield__error" id="cf-message-error"></p>
+              </div>
+              <fieldset class="cservice">
+                <legend class="cservice__legend">Focus area <span class="cservice__hint">(select all that apply)</span></legend>
+                <div class="cservice__grid">
+                  <label class="cservice__card">
+                    <input type="checkbox" name="service" value="Back-End (.NET)" />
+                    <span class="cservice__name">Back-End (.NET)</span>
+                    <span class="cservice__desc">APIs, Clean Arch, SQL Server.</span>
+                  </label>
+                  <label class="cservice__card">
+                    <input type="checkbox" name="service" value="Full-Stack" />
+                    <span class="cservice__name">Full-Stack</span>
+                    <span class="cservice__desc">Blazor, MVC &amp; MudBlazor.</span>
+                  </label>
+                  <label class="cservice__card">
+                    <input type="checkbox" name="service" value="UI/UX Design" />
+                    <span class="cservice__name">UI/UX Design</span>
+                    <span class="cservice__desc">Figma systems &amp; prototypes.</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="cform__foot">
+                <button type="submit" class="btn cform__submit" data-variant="primary">
+                  <span class="btn__copy cform__labels">
+                    <span class="btn__label cform__submit-label">Send message</span>
+                    <span class="btn__label cform__state cform__state--sending" aria-hidden="true">Sending<i>.</i><i>.</i><i>.</i></span>
+                    <span class="btn__label cform__state cform__state--sent" aria-hidden="true">Mail ready</span>
+                  </span>
+                  <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">Send message</span></span></span>
+                  <span class="btn__arrow" aria-hidden="true">
+                    <svg class="cform__icon cform__icon--arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+                    <svg class="cform__icon cform__icon--spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-opacity=".2" stroke-width="2.2" /><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+                    <svg class="cform__icon cform__icon--check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4l2.9 2.9 6.1-6.6" /></svg>
+                  </span>
+                </button>
+                <p class="cform__status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer (with giant interactive dot-wordmark AHMED ESSAM) ── -->
+    <footer class="site-footer" data-surface="paper">
+      <div class="shell">
+        <div class="footer__close">
+          <p class="t-display lines" data-reveal>
+            <span><span>This is where the page ends.</span></span>
+            <span><span class="soft">Let’s build what’s next.</span></span>
+          </p>
+          <div class="btn-pair">
+            <a class="btn" data-variant="primary" href="#contact">
+              <span class="btn__copy">
+                <span class="btn__label">Get in touch</span>
+                <span class="btn__caption">Minya, Egypt · Available now</span>
+              </span>
+              <span class="btn__reveal" aria-hidden="true">
+                <span class="btn__copy">
+                  <span class="btn__label">Get in touch</span>
+                  <span class="btn__caption">Minya, Egypt · Available now</span>
+                </span>
+              </span>
+              <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+            </a>
+            <a class="btn" data-variant="secondary" href="#work">
+              <span class="btn__copy"><span class="btn__label">See the work</span></span>
+              <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">See the work</span></span></span>
+              <span class="btn__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <a class="brand" href="#top" style="width:fit-content">
+              <span class="brand__badge" aria-hidden="true">AE</span>
+              <span class="brand__word" style="display:inline">AHMED ESSAM</span>
+            </a>
+            <p>Back-End Developer (.NET &amp; Node.js). Clean Architecture, Web APIs, Blazor &amp; Figma UI/UX.</p>
+            <span class="status">Available for back-end roles · .NET &amp; Node.js</span>
+          </div>
+          <nav class="footer__col" aria-label="Explore">
+            <h2 class="footer__heading">Explore</h2>
+            <a href="#approach"><span class="menu__index">01</span>Capabilities</a>
+            <a href="#process"><span class="menu__index">02</span>Engineering</a>
+            <a href="#work"><span class="menu__index">03</span>Work</a>
+            <a href="#credentials"><span class="menu__index">04</span>Credentials</a>
+            <a href="#faq"><span class="menu__index">05</span>FAQ</a>
+          </nav>
+          <nav class="footer__col" aria-label="Direct">
+            <h2 class="footer__heading">Direct</h2>
+            <a href="mailto:mr.timekeeper33@gmail.com">mr.timekeeper33@gmail.com</a>
+            <a href="tel:01116047578">01116047578</a>
+            <a href="#contact">Minya, Egypt</a>
+          </nav>
+          <nav class="footer__col" aria-label="Elsewhere">
+            <h2 class="footer__heading">Elsewhere</h2>
+            <a href="https://www.linkedin.com/in/ahmed-essam-861771233" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/Ahmed33Essam" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/Ahmed33Essam/EDUQuest_Full_Project" target="_blank" rel="noreferrer">EDUQuest Repo</a>
+          </nav>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© <span data-year>2026</span> Ahmed Essam Mohamed — Minya, Egypt.</span>
+          <span><time data-local-time>--:--</time> local time</span>
+        </div>
+      </div>
+      <div class="footer__mark" aria-hidden="true">
+        <canvas class="footer__particles"></canvas>
+      </div>
+    </footer>
+
+    <!-- Case Study Drawer Modal -->
+    <div class="cs-backdrop" id="cs-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cs-title">
+      <div class="cs-panel" data-surface="light">
+        <div class="cs-top">
+          <span class="eyebrow" id="cs-index">01 / Case study</span>
+          <button type="button" class="cs-close" id="cs-close" aria-label="Close case study">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+            </svg>
+          </button>
+        </div>
+        <div class="cs-body">
+          <p class="cs-meta" id="cs-meta"></p>
+          <h3 class="t-display cs-title" id="cs-title"></h3>
+          <p class="cs-subtitle" id="cs-subtitle"></p>
+          <div class="cs-preview" id="cs-preview"></div>
+          <div class="cs-blocks">
+            <div class="cs-block">
+              <span class="cs-label">01 · The brief</span>
+              <p id="cs-brief"></p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">02 · Architecture &amp; approach</span>
+              <p id="cs-approach"></p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">03 · Key deliverables</span>
+              <ul class="checklist" id="cs-highlights"></ul>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">04 · Stack</span>
+              <div class="cs-tags" id="cs-stack"></div>
+            </div>
+          </div>
+          <div class="cs-foot" id="cs-link-wrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+    <script type="module" src="./js/glass-reveal.js"></script>
+    <script type="module" src="./js/particles.js"></script>
+    <script type="module" src="./js/process-dial.js"></script>
+    <script type="module" src="./js/site.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js" } }
+    </script>
+    <script type="module" src="./js/work-orbit.js"></script>
+  </body>
+</html>

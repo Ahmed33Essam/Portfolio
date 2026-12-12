@@ -1,0 +1,10 @@
+{
+  "name": "ahmed-essam-portfolio",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Personal portfolio for Ahmed Essam Mohamed — Back-End Developer (.NET & Node.js), inspired by miscstudio.nl",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
